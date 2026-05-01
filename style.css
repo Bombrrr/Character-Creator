@@ -1,0 +1,96 @@
+:root {
+    --background-color: #ffffff;
+    --text-color: #111111;
+    --input-background: #f0f0f0;
+    --accent-color: #0026ff;
+}
+
+* {
+    font-family: Chilanka;
+}
+
+html.dark-mode {
+    --background-color: #202123;
+    --text-color: #dedede;
+    --input-background: #303133;
+    --accent-color: #5765b5;
+}
+body {
+    font-family: Chilanka;
+    background-color: var(--background-color);
+    color: var(--text-color);
+}
+
+input,
+select {
+    color: var(--text-color);
+    background-color: var(--input-background);
+    accent-color: var(--accent-color);
+    border-radius: 0.5vw;
+    margin-bottom: 1.7vh;
+}
+
+#charInfo {
+    margin-left: 38vw;
+    width: 24vw;
+}
+
+#charSheet {
+    display: none;
+    margin-left: 23vw;
+    width: 24vw;
+}
+table,
+td,
+th {
+    padding: 1vw;
+    font-size: 3vh;
+    border: 1px solid var(--text-color);
+    border-collapse: collapse;
+}
+
+@font-face {
+    font-family: Chilanka;
+    src: url("Chilanka-Regular.ttf");
+}
+
+button {
+    margin: 0.1vh;
+    width: 1.5vw;
+    height: 1.5vw;
+    background-color: var(--input-background);
+    color: var(--text-color);
+    border-radius: 0.4vw;
+}
+
+#generate {
+    align-items: center;
+    font-size: 2vw;
+    width: 20vw;
+    height: 3vw;
+}
+
+h2 {
+    display: inline;
+    margin: 0.1vh;
+}
+
+#charImage {
+    object-position: top;
+    border-radius: 1vw;
+    width: 13vw;
+    height: 13vw;
+    object-fit: cover;
+    float: right;
+    margin-right: 20vw;
+}
+#guildImage {
+    object-position: top;
+    border-radius: 1vw;
+    width: 25vw;
+    height: 13vw;
+    object-fit: cover;
+    float: right;
+    margin-right: -25vw;
+    margin-top: 20vh;
+}

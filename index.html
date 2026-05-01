@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en" id="darkclass">
+    <head>
+        <link rel="stylesheet" href="style.css" />
+    </head>
+
+    <body>
+        <input type="checkbox" id="themebtn" value="dark" /><label
+            for="themebtn"
+            >Dark Mode</label
+        >
+
+        <center>
+            <h1>Dnd Character creator</h1>
+        </center>
+        <img src="images/human.jpg" id="charImage" />
+        <br />
+        <img src="images/no-guild.jpg" id="guildImage" />
+
+        <div id="charInfo">
+            <h2>Physical Info</h2>
+            <br />
+            <label>Character Name: </label
+            ><input type="text" id="charName" style="width: 8vw" />
+            <br />
+            <label>Character Age: </label
+            ><input type="text" id="charAge" style="width: 8vw" />
+            <br />
+            <label
+                >Character Race:
+                <select id="charRace">
+                    <option value="human">human</option>
+                    <option value="dragonborn">dragonborn</option>
+                    <option value="elf">elf</option>
+                    <option value="half-elf">half-elf</option>
+                    <option value="dwarf">dwarf</option>
+                    <option value="half-orc">half-orc</option>
+                    <option value="halfling">halfling</option>
+                    <option value="teifling">tiefling</option>
+                </select>
+            </label>
+            <br />
+            <label
+                >Sex:
+                <input
+                    type="radio"
+                    id="charSexm"
+                    name="charSex"
+                    value="male"
+                    autocomplete="off"
+                    checked
+                />
+                Male
+                <input
+                    type="radio"
+                    id="charSexf"
+                    name="charSex"
+                    value="female"
+                    autocomplete="off"
+                />
+                Female
+            </label>
+            <br />
+            <br />
+            <h2>Class and Stats</h2>
+            <br />
+            <label
+                >Class:
+                <select id="class">
+                    <option value="warrior">warrior</option>
+                    <option value="mage">mage</option>
+                    <option value="thief">thief</option>
+                    <option value="rogue">rogue</option>
+                    <option value="paladin">paladin</option>
+                    <option value="druid">druid</option>
+                    <option value="bard">bard</option>
+                    <option value="monk">monk</option>
+                    <option value="ranger">ranger</option>
+                    <option value="sorcerer">sorcerer</option>
+                </select>
+            </label>
+            <br />
+            <label
+                >Guild:
+                <select id="guilds">
+                    <option value="no-guild">No Guild</option>
+                    <option value="adventurers">Adventurers</option>
+                    <option value="assasins">Assasins</option>
+                    <option value="merchants">Merchants</option>
+                    <option value="musicians">Musicians</option>
+                    <option value="smugglers">Smugglers</option>
+                    <option value="medicinal">Medicinal</option>
+                </select>
+            </label>
+
+            <br />
+            Stat Input:
+            <input
+                type="radio"
+                name="staton"
+                id="statbtn"
+                value="random"
+                autocomplete="off"
+            />
+            Random stats
+            <input
+                type="radio"
+                name="staton"
+                id="statbtn2"
+                value=""
+                autocomplete="off"
+                checked
+            />
+            Manual stats
+            <br />
+            <p>
+                Random stats is the standard 6, 6 sided dice rolled then the sum
+                of the highest 3 rolls (3-18) repeated for each stat
+                <br /><br />
+                Manual gives you the average of those numbers with a minimum
+                stat amount of 8 (3 is max 18 is min, average is 10.5, *6 is 63
+                -8*6) which is 15 points to allocate
+            </p>
+
+            <div id="stats">
+                <br />
+                <h2>Points Remaining:</h2>
+                <h2 id="pr">15</h2>
+                <br />
+                <button id="intsub" onclick="subStat('int')">—</button>
+                <button id="intadd" onclick="addStat('int')">+</button>
+                <label
+                    >Inteligence:
+                    <h2 id="intval">8</h2></label
+                >
+                <br />
+                <button id="strsub" onclick="subStat('str')">—</button>
+                <button id="stradd" onclick="addStat('str')">+</button>
+                <label
+                    >Strength:
+                    <h2 id="strval">8</h2></label
+                >
+                <br />
+                <button id="charsub" onclick="subStat('char')">—</button>
+                <button id="charadd" onclick="addStat('char')">+</button>
+                <label
+                    >Charisma:
+                    <h2 id="charval">8</h2></label
+                >
+                <br />
+                <button id="wissub" onclick="subStat('wis')">—</button>
+                <button id="wisadd" onclick="addStat('wis')">+</button>
+                <label
+                    >Wisdom:
+                    <h2 id="wisval">8</h2></label
+                >
+                <br />
+                <button id="dexsub" onclick="subStat('dex')">—</button>
+                <button id="dexadd" onclick="addStat('dex')">+</button>
+                <label
+                    >Dexterity:
+                    <h2 id="dexval">8</h2></label
+                >
+                <br />
+                <button id="consub" onclick="subStat('con')">—</button>
+                <button id="conadd" onclick="addStat('con')">+</button>
+                <label
+                    >Constitution:
+                    <h2 id="conval">8</h2></label
+                >
+            </div>
+        </div>
+        <br />
+        <center>
+            <button id="generate" onclick="generateChar()">
+                Generate Character
+            </button>
+        </center>
+        <div id="charSheet">
+            <table>
+                <tr>
+                    <th>Character</th>
+                    <th></th>
+                    <th>Stats</th>
+                    <th></th>
+                </tr>
+                <tr>
+                    <td>Name</td>
+                    <td id="charNamet">Character Name</td>
+                    <td>Intelligence</td>
+                    <td id="charIntt">Character Intelligence</td>
+                </tr>
+                <tr>
+                    <td>Age</td>
+                    <td id="charAget">Character Age</td>
+                    <td>Strength</td>
+                    <td id="charStrt">Character Strength</td>
+                </tr>
+                <tr>
+                    <td>Race</td>
+                    <td id="charRacet">Character Race</td>
+                    <td>Dexterity</td>
+                    <td id="charDext">Character Dexterity</td>
+                </tr>
+                <tr>
+                    <td>Sex</td>
+                    <td id="charSext">Character Sex</td>
+                    <td>Constitution</td>
+                    <td id="charCon">Character Constitution</td>
+                </tr>
+                <tr>
+                    <td>Class</td>
+                    <td id="charClasst">Character Class</td>
+                    <td>Charisma</td>
+                    <td id="charChar">Character Charisma</td>
+                </tr>
+                <tr>
+                    <td>Guild</td>
+                    <td id="charGuildt">Character Guild</td>
+                    <td>Wisdom</td>
+                    <td id="charWisp">Character Wisdom</td>
+                </tr>
+            </table>
+            <button style="width: 10vw" onclick="reloadPage()">Reset</button>
+        </div>
+    </body>
+    <script src="script.js" defer></script>
+</html>
